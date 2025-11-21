@@ -37,7 +37,10 @@
             <div class="col-md-6 mb-4">
                 <div class="card text-center p-3">
 
-                    {% if sala.disponible %}
+                    <!-- Imagen -->
+                    {% if sala.en_mantenimiento %}
+                        <img src="{% static 'angry.png' %}">
+                    {% elif sala.disponible %}
                         <img src="{% static 'happy.gif' %}">
                     {% else %}
                         <img src="{% static 'angry.png' %}">
@@ -46,14 +49,20 @@
                     <h4 class="card-title">{{ sala.nombre }}</h4>
                     <p class="card-text">Capacidad: {{ sala.capacidad }} personas</p>
 
-                    {% if sala.disponible %}
+                    <!-- ESTADO -->
+                    {% if sala.en_mantenimiento %}
+                        <p class="text-warning fw-bold">⚠️ En mantenimiento</p>
+
+                    {% elif sala.disponible %}
                         <p class="text-success fw-bold">Disponible ✅</p>
                         <a href="{% url 'reservar' sala.id %}" class="btn btn-primary">
                             Reservar
                         </a>
+
                     {% else %}
                         <p class="text-danger fw-bold">No disponible ❌</p>
                     {% endif %}
+
                 </div>
             </div>
         {% empty %}
