@@ -37,6 +37,12 @@
             <div class="col-md-6 mb-4">
                 <div class="card text-center p-3">
 
+                    {% if sala.disponible %}
+                        <img src="{% static 'happy.gif' %}">
+                    {% else %}
+                        <img src="{% static 'angry.png' %}">
+                    {% endif %}
+
                     <h4 class="card-title">{{ sala.nombre }}</h4>
                     <p class="card-text">Capacidad: {{ sala.capacidad }} personas</p>
 
